@@ -1,0 +1,2628 @@
+/* next/image always prints width/height attributes (640x420 when WordPress sends no size). The theme
+   sizes images with CSS such as aspect-ratio and expects no height attribute, so drop the attribute height.
+   :where() keeps specificity at zero, so any theme rule that sets a height still wins. */
+:where(img[data-nimg]) {
+  height: auto;
+}
+
+/* Back-to-back gray sections share one gap (the theme's header-footer.js adds .pt-0 for this). */
+section.rsw-bg-gray + section.rsw-bg-gray {
+  padding-top: 0 !important;
+}
+
+/*
+ * CF7 hero/quote forms put [hidden full_phone] on the next line after the tel field, so the
+ * rendered markup is: phone wrap + <br> + hidden input. That <br> adds ~1rem of empty space
+ * under the phone column on every page that embeds this form.
+ */
+.wpcf7-form br:has(+ input[type="hidden"]),
+.wpcf7-form br:has(+ input.wpcf7-hidden) {
+  display: none !important;
+}
+
+/*
+ * Hero trusted badges: theme forces five equal columns + height:90%, so logos shrink to ~60px.
+ * Share one row up to 140px; phones wrap 3+2 at ~110px.
+ * Equal flex slots + centered object-fit keep wordmarks on one baseline.
+ */
+#new-hero-section .online-platforms-image {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px 14px;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+#new-hero-section .online-platforms-image a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 140px;
+  height: 72px;
+  container-type: inline-size;
+}
+
+#new-hero-section .online-platforms-image img {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  max-height: 72px;
+  max-width: 100%;
+  aspect-ratio: 160 / 93;
+  object-fit: contain;
+  object-position: center center;
+}
+
+/*
+ * Clutch / Upwork / Freelancer: paint CMS score into the slot left of the stars.
+ * Some prod SVGs bake a score into the same slot — opaque plate hides it so we
+ * never get doubled / blurred digits (was the homepage banner Freelancer bug).
+ */
+#new-hero-section .online-platforms-image .rsw-hero__score {
+  position: absolute;
+  top: 72%;
+  left: 4.8%;
+  z-index: 1;
+  box-sizing: content-box;
+  min-width: 16.5cqw; /* ~score span 4.8%→21% of badge width */
+  padding: 0.15em 0.2em 0.15em 0;
+  background-color: #f5f5f5;
+  color: #000000;
+  font-size: 11.6cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+  #new-hero-section .online-platforms-image {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #new-hero-section .online-platforms-image {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 12px;
+  }
+
+  #new-hero-section .online-platforms-image a {
+    flex: 0 0 min(108px, calc((100% - 24px) / 3));
+    max-width: 108px;
+  }
+
+  #new-hero-section .online-platforms-image a {
+    height: 64px;
+  }
+
+  /* Theme sets height:90% which squashes logo into the star row — never compress. */
+  #new-hero-section .online-platforms-image img {
+    height: 100% !important;
+    max-height: 64px;
+  }
+}
+
+/* The portfolio archive also loads the legacy resposive.css, which tightens section padding below 1500px. */
+@media (max-width: 1499px) {
+  body:has(#new-portfolio-category-tabs) section:where(:not(#new-hero-section)) {
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+  }
+  body:has(#new-portfolio-category-tabs) section.pb-3 {
+    padding-bottom: 1rem !important;
+  }
+  body:has(#new-portfolio-category-tabs) section.rsw-bg-gray + section.rsw-bg-gray {
+    padding-top: 0 !important;
+  }
+}
+
+/* The minifier turns `rotate: 0deg` into `none`, which drops the stacking context the AI button ring depends on. */
+#rainstream-new-header .sparkle-button .spark {
+  isolation: isolate;
+}
+
+#new-v2-request-a-quote .contact-icon i,
+#new-testimonials .arrow-btn i,
+#new-serving-industries .exp-card__arrow i,
+#new-portfolio-list-grid .portfolio-icon .arrow i {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-style: normal;
+  display: inline-block;
+  line-height: 1;
+}
+
+#new-testimonials .arrow-btn i {
+  color: #212529;
+  font-size: 1.2rem;
+}
+
+#new-serving-industries .exp-card__arrow i {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+@media (min-width: 1200px) {
+  #rainstream-new-header .navbar-collapse.collapse {
+    visibility: visible !important;
+  }
+}
+
+#rainstream-new-header .fa-solid,
+#rainstream-new-header .fas {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-style: normal;
+}
+
+#footer-section .social_media_icon i.fa-brands {
+  font-family: "Font Awesome 6 Brands";
+  font-weight: 400;
+  font-style: normal;
+  display: inline-block;
+  line-height: 1;
+}
+
+.new-v2-contact-form .rsw-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.new-v2-contact-form .wpcf7 > input.form-control,
+.new-v2-contact-form .wpcf7 > textarea.form-control {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+@media (max-width: 575px) {
+  .new-v2-contact-form .rsw-name-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+#footer-section .Address-area .contact-part li {
+  color: #ffffff;
+}
+
+.rsw-status {
+  max-width: 720px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.rsw-status h1 {
+  font-size: 32px;
+  color: #212529;
+}
+
+.rsw-status a,
+.rsw-status button {
+  display: inline-flex;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 50px;
+  background: #fc4755;
+  color: #fff;
+  padding: 8px 24px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Keep the mega menu above the footer. It is position:absolute inside the fixed header. */
+#rainstream-new-header {
+  z-index: 1000;
+}
+
+#rainstream-new-header .dropdown-menu {
+  z-index: 1001;
+}
+
+#footer-section {
+  position: relative;
+  z-index: 1;
+}
+
+#rainstream-new-header .blog-swiper2 .swiper-slide + .swiper-slide {
+  display: none;
+}
+
+#clutch-banner-client-testimonial {
+  padding: 60px 0;
+}
+
+#clutch-banner-client-testimonial .clutch-banner-wrapper {
+  background-color: #3b454a;
+  border-radius: 12px;
+  padding: 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+#clutch-banner-client-testimonial .clutch-banner-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 60%;
+  position: relative;
+  z-index: 1;
+}
+
+#clutch-banner-client-testimonial .trustworthy-text {
+  color: #ffffff;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#clutch-banner-client-testimonial .banner-heading {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Employee Speaks banner rules live in the legacy stylesheet and the customizer, which this app does not load. */
+#info-banner {
+  position: relative;
+  z-index: 2;
+  background-color: #fff !important;
+  overflow: visible;
+}
+
+#info-banner .sub-heading {
+  display: block;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  color: #212529;
+  text-transform: uppercase;
+  font-size: clamp(16px, 2.5vw, 22px);
+}
+
+#info-banner .main-quote {
+  color: #212529;
+  font-size: 4rem;
+  line-height: 4.5rem;
+  font-weight: 400;
+  margin: 1rem 0 2rem;
+}
+
+#info-banner .main-quote span p {
+  color: #fc4755;
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
+#info-banner .services-banner-image {
+  display: flex;
+}
+
+#info-banner .services-banner-image img {
+  border-radius: 24px;
+  object-fit: contain;
+  max-height: 500px;
+  margin: 0 auto;
+}
+
+.bg-first-circle-development-approach.top-bg-speaks-part {
+  position: absolute;
+  top: 30%;
+  right: 0;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background-color: #fc4755;
+  opacity: 0.5;
+  filter: blur(150px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1599px) {
+  #info-banner .main-quote,
+  #info-banner .main-quote span p {
+    font-size: 3.5rem;
+    line-height: 4rem;
+  }
+}
+
+@media (max-width: 1399px) {
+  #info-banner .main-quote,
+  #info-banner .main-quote span p {
+    font-size: 3rem;
+    line-height: 3.5rem;
+  }
+}
+
+@media (max-width: 1199px) {
+  #info-banner .main-quote,
+  #info-banner .main-quote span p {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+}
+
+@media (max-width: 991px) {
+  #info-banner .banner-text {
+    text-align: center;
+  }
+
+  #info-banner .main-quote,
+  #info-banner .main-quote span p {
+    font-size: 2rem;
+    line-height: 2.5rem;
+  }
+
+  #info-banner .services-banner-image {
+    display: none;
+  }
+}
+
+/* Employee Speaks cards live in the legacy theme stylesheet, which this app does not load. */
+.box-container-setion .emp-cols-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.box-container-setion .emp-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.box-container-setion .emp-col .box {
+  margin-bottom: 0;
+  padding: 30px;
+  background-color: #fff;
+  border: 1px solid rgba(24, 28, 31, 0.5);
+  border-radius: 1.25rem;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.box-container-setion .people-say-box .person-name {
+  display: flex;
+  align-items: center;
+}
+
+.box-container-setion .people-say-box .person-name .person-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.box-container-setion .people-say-box .person-name .person-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.box-container-setion .name-part {
+  display: flex;
+  flex-direction: column;
+}
+
+.box-container-setion .name-part .name {
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.box-container-setion .name-part .position {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2rem;
+  color: #181c1fcc;
+}
+
+@media (max-width: 767px) {
+  .box-container-setion .emp-cols-wrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  #clutch-banner-client-testimonial .clutch-banner-wrapper {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding: 40px 20px 50px;
+  }
+
+  #clutch-banner-client-testimonial .clutch-banner-content {
+    max-width: 100%;
+    align-items: center;
+  }
+}
+
+/*
+ * Horizontal scrub (#horizontal-scoll): GSAP .pin-spacer is transparent, so white page
+ * shows under the pinned dark section. Cards also collapse until images load (2 of 4
+ * look empty). Reserve image height + paint spacer dark like the section.
+ */
+.pin-spacer:has(#horizontal-scoll) {
+  background-color: #212529;
+}
+
+@media (min-width: 1401px) {
+  #horizontal-scoll .horizontal {
+    align-items: stretch;
+  }
+
+  #horizontal-scoll .horizontal > .swiper-slide {
+    display: flex;
+    align-items: stretch;
+  }
+
+  #horizontal-scoll .horizontal .card {
+    height: 100%;
+  }
+
+  #horizontal-scoll .horizontal .card .card-inner-wrapper .image-wrapper {
+    width: 400px;
+    max-width: 400px;
+    min-height: 360px;
+    flex-shrink: 0;
+  }
+
+  #horizontal-scoll .horizontal .card .card-inner-wrapper .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+/*
+ * Testimonials archive: idle infinite-scroll loader still reserved ~64px, and
+ * rsw-rhythm doubled section padding under the grid → large white band before Clutch.
+ */
+#testimonial-grid-section #scroll-loader:not(.loading) {
+  display: none;
+  padding: 0;
+  min-height: 0;
+}
+
+/* Live uses 16px between cards. Do NOT use `.testimonial-column:last-child .testimonial-card`
+   — there is only one column, so that zeros every card. */
+#testimonial-grid-section .testimonials .testimonial-card {
+  margin-bottom: 16px;
+}
+
+#testimonial-grid-section .testimonials .testimonial-column > .testimonial-card:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+  .rsw-rhythm main #testimonial-grid-section {
+    padding-bottom: 16px !important;
+  }
+
+  .rsw-rhythm main #clutch-banner-client-testimonial {
+    padding-top: 16px !important;
+    padding-bottom: 40px !important;
+  }
+}
+
+/* Navigation skeleton (PageSkeleton): replaces the old page in <main> while the next one loads. */
+main.rsw-navigating > :not(.rsw-skeleton) {
+  display: none !important;
+}
+
+.rsw-skeleton {
+  min-height: 100vh;
+  background: var(--white, #fff);
+}
+
+.rsw-skel {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eceef1 25%, #f7f8fa 37%, #eceef1 63%);
+  background-size: 400% 100%;
+  animation: rsw-skel-shimmer 1.4s ease infinite;
+}
+
+.rsw-bg-gray .rsw-skel {
+  background-color: #e3e5e8;
+  background-image: linear-gradient(90deg, #e3e5e8 25%, #eef0f2 37%, #e3e5e8 63%);
+}
+
+.rsw-skel-line {
+  height: 14px;
+  margin-bottom: 12px;
+}
+
+.rsw-skel-eyebrow {
+  height: 18px;
+  margin-bottom: 18px;
+}
+
+.rsw-skel-heading {
+  height: clamp(22px, 2vw, 30px);
+  margin-bottom: 14px;
+}
+
+.rsw-skel-title {
+  height: clamp(30px, 3.4vw, 50px);
+  margin-bottom: 14px;
+}
+
+.rsw-skel-pill {
+  width: 150px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.rsw-skel-logo {
+  height: 64px;
+}
+
+.rsw-skel-media {
+  width: 100%;
+  height: clamp(220px, 28vw, 400px);
+  border-radius: 16px;
+}
+
+.rsw-skel-media-wide {
+  height: clamp(240px, 38vw, 560px);
+  border-radius: 24px;
+}
+
+.rsw-skel-card {
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid #f6c9ce;
+  border-radius: 16px;
+  background: var(--white, #fff);
+}
+
+@keyframes rsw-skel-shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsw-skel {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Footer: desktop-stable office block + mobile accordion + reviews
+   -------------------------------------------------------------------------- */
+
+/*
+ * Desktop: stack every office pane in one grid cell so the tab block is always as
+ * tall as the longest address — social icons stay put — without forcing empty space
+ * between address and phone (min-height on .Address caused the USA gap).
+ */
+@media (min-width: 992px) {
+  #footer-section #myTabContent {
+    display: grid;
+    justify-items: stretch;
+  }
+
+  #footer-section #myTabContent > .tab-pane {
+    grid-area: 1 / 1;
+    display: block !important;
+    /* Short offices (Germany/USA) were sizing to content and centering in the
+       shared grid cell — icons shifted right vs India/UK. Lock full width + start. */
+    width: 100%;
+    max-width: 100%;
+    justify-self: stretch;
+    margin-inline: 0;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+  }
+
+  #footer-section #myTabContent > .tab-pane.active,
+  #footer-section #myTabContent > .tab-pane.show {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    z-index: 1;
+  }
+
+  #footer-section .Address-area,
+  #footer-section .Address-area .Address,
+  #footer-section .Address-area .contact-part {
+    text-align: left;
+    margin-inline: 0;
+  }
+}
+
+/*
+ * Mobile/tablet: theme centers each row on its own width, so icons zigzag.
+ * Center one left-aligned stack so address / phone / email share one start line.
+ */
+@media (max-width: 991.98px) {
+  #footer-section .Address-area {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  #footer-section .Address-area .Address {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    justify-content: stretch;
+    width: 100%;
+    margin: 0;
+  }
+
+  #footer-section .Address-area .Address .icon-footer {
+    margin-top: 0.2em !important;
+    font-size: 1rem !important;
+    width: 1.25rem;
+    text-align: center;
+  }
+
+  #footer-section .Address-area .contact-part {
+    width: 100%;
+    margin: 0;
+    text-align: left;
+  }
+
+  #footer-section .Address-area .contact-part li a[href^="mailto:"] {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    justify-content: stretch;
+  }
+
+  #footer-section .Address-area .contact-part li a[href^="mailto:"] i.icon-footer {
+    padding-right: 0;
+    width: 1.25rem;
+    text-align: center;
+  }
+}
+
+/*
+ * Address / phone / email row rhythm: India/UK look fine because the address
+ * wraps to multiple lines; Germany/USA are one line so the three rows looked
+ * glued together. Gap between the three blocks — not min-height on .Address.
+ */
+#footer-section .Address-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#footer-section .Address-area .Address {
+  margin-bottom: 0;
+}
+
+#footer-section .Address-area .contact-part {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+#footer-section .Address-area .contact-part > li {
+  margin-bottom: 0;
+}
+
+/* Phone block: one icon, Sales then HR stacked (desktop + mobile). */
+#footer-section .Address-area .contact-part li.rsw-footer-phones {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  text-align: left;
+}
+
+#footer-section .Address-area .contact-part li.rsw-footer-phones > .icon-footer {
+  width: 1.25rem;
+  padding-right: 0;
+  margin-top: 0.2em;
+  text-align: center;
+}
+
+#footer-section .rsw-footer-phones__list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.563rem; /* match .Address */
+}
+
+/* Beat theme `.contact-part li { margin-bottom: 8px }` on nested Sales/HR rows. */
+#footer-section .Address-area .contact-part .rsw-footer-phones__list li {
+  margin: 0;
+  padding: 0;
+  line-height: inherit;
+}
+
+#footer-section .rsw-footer-phones__list a {
+  display: inline;
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: inherit;
+}
+
+#footer-section .rsw-footer-phones__label {
+  margin-right: 4px;
+}
+
+/* Review badges: was capped at 65px — looked small + sparse. */
+#footer-section .footer-platforms__item img {
+  width: 100%;
+  max-width: 152px;
+  max-height: none;
+  height: auto;
+}
+
+#footer-section .footer-platforms__list {
+  gap: 4px 10px;
+}
+
+/* Accordion toggle: looks like the existing heading on desktop; becomes a +/− control on mobile. */
+#footer-section .footer-menu-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: default;
+}
+
+#footer-section .footer-menu-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+#footer-section .footer-menu-icon {
+  display: none;
+}
+
+#footer-section .footer-menu-panel {
+  display: block;
+}
+
+#footer-section .footer-menu-clip {
+  min-height: 0;
+}
+
+@media (max-width: 767.98px) {
+  #footer-section .footer-menu-col {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 0;
+  }
+
+  #footer-section .footer-menu-col--reviews {
+    border-bottom: 0;
+  }
+
+  #footer-section .use-links-heading {
+    margin-bottom: 0 !important;
+  }
+
+  #footer-section .footer-menu-toggle {
+    padding: 16px 0;
+    cursor: pointer;
+  }
+
+  #footer-section .footer-menu-icon {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  #footer-section .footer-menu-icon::before,
+  #footer-section .footer-menu-icon::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 12px;
+    height: 1.5px;
+    margin: -0.75px 0 0 -6px;
+    border-radius: 1px;
+    background: #ffffff;
+  }
+
+  #footer-section .footer-menu-icon::after {
+    transform: rotate(90deg);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  #footer-section .footer-menu-col.is-open .footer-menu-icon::after {
+    opacity: 0;
+    transform: rotate(90deg) scaleX(0);
+  }
+
+  #footer-section .footer-menu-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+
+  #footer-section .footer-menu-col.is-open .footer-menu-panel {
+    grid-template-rows: 1fr;
+  }
+
+  #footer-section .footer-menu-clip {
+    overflow: hidden;
+  }
+
+  #footer-section .footer-menu-clip .use-links {
+    margin-bottom: 16px !important;
+  }
+
+  /* Reviews: center on mobile (comment on 2nd screenshot). */
+  #footer-section .footer-platforms {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 12px;
+    padding: 16px 0 8px;
+    text-align: center;
+  }
+
+  #footer-section .footer-platforms__heading {
+    width: 100%;
+    margin-bottom: 12px;
+    text-align: center !important;
+  }
+
+  #footer-section .footer-platforms__list {
+    margin-inline: auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  #footer-section .footer-menu-panel,
+  #footer-section .footer-menu-icon::after {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Why Choose — rsw-why sheet + figures + ratings
+   -------------------------------------------------------------------------- */
+#new-why-choose-rsw-section.rsw-why {
+  --rsw-brand: #fc4755;
+  --rsw-line: rgba(22, 24, 28, 0.08);
+  --rsw-bg-1: #f8f9fa;
+  --rsw-radius-l: 28px;
+  --rsw-radius-xl: 36px;
+  --rsw-shadow-1: 0 1px 2px rgba(22, 24, 28, 0.04), 0 10px 28px -14px rgba(22, 24, 28, 0.14);
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__title {
+  margin: 0;
+  color: var(--rsw-ink, #16181c);
+  font-size: clamp(2rem, 1.35rem + 2vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__lede {
+  max-width: 62em;
+  margin: 0;
+  color: var(--rsw-body, #4b5158);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__sheet {
+  margin-top: var(--rsw-head-gap, clamp(28px, 3.4vw, 48px));
+  overflow: hidden;
+  border: 1px solid var(--rsw-line);
+  border-radius: var(--rsw-radius-xl);
+  background: #ffffff;
+  box-shadow: var(--rsw-shadow-1);
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__figures {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__figure {
+  display: flex;
+  min-width: 0;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: clamp(24px, 3.2vw, 48px) clamp(16px, 2.6vw, 40px);
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__figure + .rsw-why__figure {
+  border-left: 1px solid var(--rsw-line);
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__value {
+  margin: 0;
+  color: #000000;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-stat__suffix {
+  color: var(--rsw-brand);
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__label {
+  margin: 0;
+  color: var(--rsw-muted, #6b727a);
+  font-size: clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-why__proof {
+  border-top: 1px solid var(--rsw-line);
+  background: var(--rsw-bg-1);
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-ratings {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-ratings > li {
+  min-width: 0;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-ratings > li + li {
+  border-left: 1px solid var(--rsw-line);
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: clamp(18px, 2vw, 28px) clamp(16px, 2.6vw, 40px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-decoration: none;
+  color: #000000;
+}
+
+#new-why-choose-rsw-section.rsw-why a.rsw-rating:hover {
+  background: #ffffff;
+}
+
+#new-why-choose-rsw-section.rsw-why a.rsw-rating:focus-visible {
+  background: #ffffff;
+  outline: 2px solid var(--rsw-brand);
+  outline-offset: -2px;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating__logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 0;
+  background: none;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 0;
+  color: #000000;
+  /* Match theme body/secondary scale — was same size as big stat figures. */
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating__score .average-rating {
+  color: #000000;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating__score i {
+  color: #ffb900;
+  font-size: 0.7em;
+  position: relative;
+  top: 0;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating__score .ratings-count {
+  color: #000000;
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.55;
+}
+
+#new-why-choose-rsw-section.rsw-why .rsw-rating__platform {
+  color: #000000;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  opacity: 0.55;
+}
+
+/* Tablet + phone: 2×2 ledger (desktop keeps one row of four). */
+@media (max-width: 991.98px) {
+  #new-why-choose-rsw-section.rsw-why .rsw-why__head {
+    gap: 12px;
+    text-align: left;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__title {
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__lede {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__sheet {
+    border-radius: var(--rsw-radius-l);
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__figures,
+  #new-why-choose-rsw-section.rsw-why .rsw-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__figure + .rsw-why__figure,
+  #new-why-choose-rsw-section.rsw-why .rsw-ratings > li + li {
+    border-left: 0;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__figure:nth-child(even),
+  #new-why-choose-rsw-section.rsw-why .rsw-ratings > li:nth-child(even) {
+    border-left: 1px solid var(--rsw-line);
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__figure:nth-child(n + 3),
+  #new-why-choose-rsw-section.rsw-why .rsw-ratings > li:nth-child(n + 3) {
+    border-top: 1px solid var(--rsw-line);
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__figure {
+    gap: 8px;
+    padding: 20px 16px;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__value {
+    font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2rem);
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__label {
+    font-size: 0.8125rem;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-rating {
+    gap: 10px;
+    padding: 16px 14px;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-rating__score,
+  #new-why-choose-rsw-section.rsw-why .rsw-rating__score .average-rating {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    color: #000000;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-rating__score .ratings-count {
+    font-size: 0.8125rem;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-rating__platform {
+    font-size: 0.75rem;
+    color: #000000;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #new-why-choose-rsw-section.rsw-why .rsw-why__sheet {
+    border-radius: 20px;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__figure {
+    padding: 14px 12px;
+    gap: 6px;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-why__value {
+    font-size: 1.5rem;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-rating__score,
+  #new-why-choose-rsw-section.rsw-why .rsw-rating__score .average-rating {
+    font-size: 1.125rem;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-rating {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+
+  #new-why-choose-rsw-section.rsw-why .rsw-rating__logo {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Services We Offer — sticky tabs + panel cards
+   -------------------------------------------------------------------------- */
+#grow-solution-section.rsw-services {
+  --rsw-brand: #fc4755;
+  --rsw-line: rgba(22, 24, 28, 0.08);
+  --rsw-bg-1: #f8f9fa;
+  --rsw-radius-l: 28px;
+  --rsw-shadow-1: 0 1px 2px rgba(22, 24, 28, 0.04), 0 10px 28px -14px rgba(22, 24, 28, 0.14);
+  --rsw-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Match main-site fixed header (desktop ~75px, mobile theme sets 60px). */
+  --rsw-sticky-flush: calc(75px + 1px);
+  --rsw-sticky-top: calc(var(--rsw-sticky-flush) + clamp(20px, 2.6vw, 40px));
+}
+
+@media (max-width: 767.98px) {
+  #grow-solution-section.rsw-services {
+    --rsw-sticky-flush: calc(60px + 1px);
+    --rsw-sticky-top: calc(var(--rsw-sticky-flush) + 12px);
+  }
+}
+
+#grow-solution-section.rsw-services .rsw-services__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: start;
+}
+
+#grow-solution-section.rsw-services .rsw-services__aside {
+  position: sticky;
+  top: var(--rsw-sticky-top);
+}
+
+@media (max-height: 720px) {
+  #grow-solution-section.rsw-services .rsw-services__aside {
+    position: static;
+  }
+}
+
+#grow-solution-section.rsw-services .rsw-services__intro p {
+  margin: 0;
+  color: var(--rsw-body, #4b5158);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+}
+
+#grow-solution-section.rsw-services .rsw-services__tabs {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+#grow-solution-section.rsw-services .rsw-services__indicator {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: var(--rsw-shadow-1);
+  transition:
+    transform 0.6s var(--rsw-spring),
+    height 0.4s var(--rsw-spring);
+  pointer-events: none;
+}
+
+#grow-solution-section.rsw-services .rsw-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--rsw-muted, #6b727a);
+  font: inherit;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#grow-solution-section.rsw-services .rsw-tab:hover {
+  color: var(--rsw-ink, #16181c);
+}
+
+#grow-solution-section.rsw-services .rsw-panel:focus {
+  outline: none;
+}
+
+#grow-solution-section.rsw-services .rsw-tab.is-active {
+  color: var(--rsw-ink, #16181c);
+}
+
+#grow-solution-section.rsw-services .rsw-tab__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+  transition:
+    opacity 0.3s ease,
+    transform 0.6s var(--rsw-spring),
+    background-color 0.3s ease;
+}
+
+#grow-solution-section.rsw-services .rsw-tab__arrow svg {
+  width: 16px;
+  height: 16px;
+  stroke: #ffffff;
+  transform: translate3d(-1px, 1px, 0) rotate(0deg);
+  transition: transform 0.6s var(--rsw-spring);
+}
+
+#grow-solution-section.rsw-services .rsw-tab.is-active .rsw-tab__arrow {
+  opacity: 1;
+  transform: none;
+  background: var(--rsw-brand);
+}
+
+#grow-solution-section.rsw-services .rsw-tab.is-active .rsw-tab__arrow svg {
+  transform: translate3d(1px, -1px, 0) rotate(-45deg);
+}
+
+#grow-solution-section.rsw-services .rsw-tab:focus-visible {
+  outline: 2px solid var(--rsw-ink, #16181c);
+  outline-offset: -2px;
+}
+
+#grow-solution-section.rsw-services .rsw-panel {
+  margin-bottom: clamp(20px, 3vw, 40px);
+}
+
+#grow-solution-section.rsw-services .rsw-panel:last-child {
+  margin-bottom: 0;
+}
+
+#grow-solution-section.rsw-services .rsw-panel__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: clamp(24px, 3vw, 44px);
+  border: 1px solid var(--rsw-line);
+  border-radius: var(--rsw-radius-l);
+  background: #ffffff;
+  box-shadow: var(--rsw-shadow-1);
+}
+
+#grow-solution-section.rsw-services .rsw-panel__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  color: var(--rsw-ink, #16181c);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+#grow-solution-section.rsw-services .rsw-panel__title img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+#grow-solution-section.rsw-services .rsw-panel__text,
+#grow-solution-section.rsw-services .rsw-panel__text p {
+  margin: 0;
+  color: var(--rsw-body, #4b5158);
+}
+
+#grow-solution-section.rsw-services .rsw-panel__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#grow-solution-section.rsw-services .rsw-panel__links li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rsw-ink, #16181c);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+#grow-solution-section.rsw-services .rsw-panel__links .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 991.98px) {
+  #grow-solution-section.rsw-services .rsw-services__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-services__aside {
+    display: contents;
+  }
+
+  #grow-solution-section.rsw-services .rsw-services__intro {
+    margin-bottom: 4px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-services__intro .section-title-spacing {
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+    margin-bottom: 10px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-services__intro p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  #grow-solution-section.rsw-services .rsw-services__tabs {
+    position: sticky;
+    top: var(--rsw-sticky-flush);
+    z-index: 5;
+    flex-direction: row;
+    gap: 8px;
+    margin: 0 calc(var(--rsw-gutter, 20px) * -1);
+    padding: 10px var(--rsw-gutter, 20px);
+    overflow-x: auto;
+    background: rgba(248, 249, 250, 0.94);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #grow-solution-section.rsw-services .rsw-services__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  #grow-solution-section.rsw-services .rsw-services__indicator,
+  #grow-solution-section.rsw-services .rsw-tab__arrow {
+    display: none;
+  }
+
+  #grow-solution-section.rsw-services .rsw-tab {
+    flex: none;
+    width: auto;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  #grow-solution-section.rsw-services .rsw-tab.is-active {
+    background: #ffffff;
+    box-shadow: var(--rsw-shadow-1);
+    color: var(--rsw-ink, #16181c);
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel {
+    margin-bottom: 16px;
+    /* Keep panel titles clear of the sticky tab strip. */
+    scroll-margin-top: calc(var(--rsw-sticky-flush) + 56px);
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel__body {
+    gap: 14px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel__title {
+    font-size: clamp(1.125rem, 1rem + 0.8vw, 1.4rem);
+    gap: 10px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel__title img {
+    width: 36px;
+    height: 36px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel__links {
+    gap: 10px 16px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel__links li {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel__links .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  #grow-solution-section.rsw-services .primary-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #grow-solution-section.rsw-services .rsw-panel__links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel__body {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-services__tabs {
+    padding: 8px var(--rsw-gutter, 16px);
+    gap: 6px;
+  }
+
+  #grow-solution-section.rsw-services .rsw-tab {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  #grow-solution-section.rsw-services .rsw-panel__links li {
+    font-size: 0.875rem;
+  }
+}
+
+/*
+ * #work-done-with-ai (Solve every challenge…): mobile peek carousel only.
+ * Center slide full; left/right neighbors show ~half so swipe is obvious.
+ */
+@media (max-width: 574.98px) {
+  #work-done-with-ai .ai-work-swiper {
+    overflow: hidden;
+    padding-inline: 0;
+  }
+
+  #work-done-with-ai .ai-work-item {
+    padding: 0;
+  }
+
+  #work-done-with-ai .ai-work-swiper .swiper-slide:not(.swiper-slide-active) .ai-work-item {
+    opacity: 0.72;
+  }
+
+  #work-done-with-ai .ai-work-swiper .swiper-slide-active .ai-work-item {
+    opacity: 1;
+  }
+}
+
+/*
+ * AI development company: gray+gray collapse zeroes padding so sections
+ * sit flush — restore top air on this page only (Trusted / Solve / etc.).
+ */
+body:has(#hero-section.ai-service-page) #trusted-clients.rsw-bg-gray,
+body:has(#hero-section.ai-service-page) #work-done-with-ai.rsw-bg-gray,
+body:has(#hero-section.ai-service-page) #new-testimonials.rsw-bg-gray,
+body:has(#hero-section.ai-service-page) #solve-challange-with-ai.rsw-bg-gray,
+body:has(#hero-section.ai-service-page) #faq-section.rsw-bg-gray,
+body:has(#hero-section.ai-service-page) #blog-section.rsw-bg-gray {
+  padding-top: clamp(40px, 7vw, 72px) !important;
+}
+
+/* Keep section titles clear of the sticky header when scrolled into view. */
+body:has(#hero-section.ai-service-page) main section {
+  scroll-margin-top: calc(60px + 12px);
+}
+
+/*
+ * AI service page — mobile spacing rhythm (desktop left alone).
+ * Tighten cramped stacks, open up title/body/CTA gaps, ease FAB collisions.
+ */
+@media (max-width: 767.98px) {
+  body:has(#hero-section.ai-service-page) main section h2:not(.accordion-header),
+  body:has(#hero-section.ai-service-page) main section h1 {
+    line-height: 1.22 !important;
+  }
+
+  body:has(#hero-section.ai-service-page) main .section-title-spacing {
+    margin-bottom: 14px;
+  }
+
+  /* Clear fixed chatbot + scroll-to-top (~120px) so last lines aren't covered. */
+  body:has(#hero-section.ai-service-page) main > section:not(#hero-section),
+  body:has(#hero-section.ai-service-page) main > div > section:not(#hero-section) {
+    padding-bottom: clamp(48px, 8vw, 72px) !important;
+  }
+
+  /*
+   * Banner only: cut empty vertical gaps (text size/copy untouched).
+   * Theme gap + Bootstrap .my-3 on the desc were stacking (~30px voids).
+   */
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page {
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .hero-content {
+    gap: 10px;
+    /* Theme sets 32px / 300px — that void sits between CTAs and the first card. */
+    margin-bottom: 0 !important;
+  }
+
+  /* Theme puts mb-4 on the hero copy column — kills the CTA→card void. */
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .col-xl-6.mb-4 {
+    margin-bottom: 0 !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .hero-content > p.my-3 {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .d-flex.gap-3 {
+    gap: 10px !important;
+  }
+
+  /* Small intentional air only — no big empty band under Our Portfolio. */
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-cards-grid {
+    margin-top: 12px;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-cards-grid .row {
+    row-gap: 12px;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-cards-grid [class*="col-"] {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .row:last-child {
+    margin-left: 4px !important;
+    margin-right: 4px !important;
+  }
+
+  /*
+   * Active card keeps theme gap:100px + max-height:320px — that opens a huge
+   * void between the blurb and the “Generative AI Development →” link.
+   */
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-card .card-body,
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-card .card-content,
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-card.active .card-content {
+    gap: 12px !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-card .card-content,
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-card.active .card-content {
+    max-height: none !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-card {
+    min-height: 0 !important;
+    padding: 16px !important;
+  }
+
+  /* Solve every challenge: less dead space under Get Started before carousel */
+  body:has(#hero-section.ai-service-page) #work-done-with-ai .row.justify-content-center.mb-5 {
+    margin-bottom: 1.25rem !important;
+  }
+
+  /* Testimonials: keep title from kissing the slider / FABs */
+  body:has(#hero-section.ai-service-page) #new-testimonials h2 {
+    padding-right: 56px;
+    margin-bottom: 16px;
+  }
+
+  /* Solve-challenge: title/copy + stats breathe */
+  body:has(#hero-section.ai-service-page) #solve-challange-with-ai .row.mb-0 {
+    margin-bottom: 1.25rem !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #solve-challange-with-ai .row.g-5 {
+    --bs-gutter-y: 1.25rem;
+    margin-top: 0 !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #solve-challange-with-ai h2.primary-text {
+    font-size: 1.75rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 4px;
+  }
+
+  body:has(#hero-section.ai-service-page) #solve-challange-with-ai h2.primary-text + p {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  /* Our AI services: card stack spacing */
+  body:has(#hero-section.ai-service-page) #our-ai-services .row.gap-3 {
+    --bs-gutter-y: 1rem;
+    gap: 1rem !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #our-ai-services .our-ai-service-card {
+    padding: 18px 16px;
+  }
+
+  body:has(#hero-section.ai-service-page) #our-ai-services .our-ai-service-card .card-text h4 {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  body:has(#hero-section.ai-service-page) #our-ai-services .our-ai-service-card .card-text p {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  /* Team solutions: description → tabs → panel gaps */
+  body:has(#hero-section.ai-service-page) #every-team-solution-by-ai .row.justify-content-center.mb-3 {
+    margin-bottom: 1rem !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #every-team-solution-by-ai .row.justify-content-center.mb-3 p {
+    margin-top: 4px;
+    margin-bottom: 0;
+    line-height: 1.55;
+  }
+
+  body:has(#hero-section.ai-service-page) #every-team-solution-by-ai .tabs-wrapper {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 4px 2px;
+    margin-top: 8px;
+    margin-bottom: 24px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body:has(#hero-section.ai-service-page) #every-team-solution-by-ai .team-solution-tab-btn {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  body:has(#hero-section.ai-service-page) #every-team-solution-by-ai .panel-inner {
+    gap: 16px;
+  }
+
+  /* Agentic / enterprise / FAQ: consistent head → body gap */
+  body:has(#hero-section.ai-service-page) #agentic-workflow .col-xl-6.mb-5,
+  body:has(#hero-section.ai-service-page) #enterprise-ready-ai-workflows .mb-5 {
+    margin-bottom: 1.5rem !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #faq-section .accordion-item {
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .hero-content {
+    gap: 8px;
+    margin-bottom: 0 !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .d-flex.gap-3 {
+    gap: 8px !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #hero-section.ai-service-page .interaction-cards-grid {
+    margin-top: 10px;
+  }
+
+  body:has(#hero-section.ai-service-page) #work-done-with-ai .row.justify-content-center.mb-5 {
+    margin-bottom: 1rem !important;
+  }
+
+  body:has(#hero-section.ai-service-page) #solve-challange-with-ai h2.primary-text {
+    font-size: 1.5rem !important;
+  }
+}
+
+/*
+ * Proven client Success Ratio logos: theme keeps max-width 100px on phones.
+ * Match Enterprise-grade security mobile seals (.icon-py ≈ 48px / img 28–40).
+ */
+@media (max-width: 767.98px) {
+  #enterprise-grade-security .grade-securitty-inner-card .card-bottom .image-grid {
+    gap: 8px;
+    justify-content: center;
+  }
+
+  #enterprise-grade-security .grade-securitty-inner-card .card-bottom .image-grid img {
+    width: 48px;
+    height: 48px;
+    max-width: 48px;
+    object-fit: contain;
+  }
+}
+
+/*
+ * Service pages — Looking for new business cards: icons read too large (esp. the
+ * 220px desktop circle / 50–70px mobile glyphs). Scale them down.
+ */
+#looking-for-new-business .business-card-part .icon-circle-part {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+}
+
+#looking-for-new-business .business-card-part .icon-circle-part img {
+  max-width: 64px;
+  width: 64px;
+  height: 64px;
+}
+
+@media (max-width: 991.98px) {
+  #looking-for-new-business .business-card-part .icon-circle-part {
+    width: 56px;
+    height: 56px;
+    margin: 0 0 14px 0;
+  }
+
+  #looking-for-new-business .business-card-part .icon-circle-part img {
+    max-width: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #looking-for-new-business .business-card-part .icon-circle-part {
+    width: 40px;
+    height: 40px;
+    margin: 0 0 10px 0;
+    border-width: 2px;
+  }
+
+  #looking-for-new-business .business-card-part .icon-circle-part img {
+    max-width: 22px;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/*
+ * Advantages of Web Development cards: theme keeps 70×70 circles / 50px glyphs
+ * on mobile — still oversized next to left-aligned titles. Match the tighter
+ * looking-for-new-business scale (desktop circle stays 100px).
+ */
+@media (max-width: 991.98px) {
+  #advantages-website-developement .advantages-section .advantage-card-part .icon-circle {
+    width: 48px;
+    height: 48px;
+    margin: 0 0 12px 0;
+  }
+
+  #advantages-website-developement .advantages-section .advantage-card-part .icon-circle img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #advantages-website-developement .advantages-section .advantage-card-part .icon-circle {
+    width: 40px;
+    height: 40px;
+    margin: 0 0 10px 0;
+  }
+
+  #advantages-website-developement .advantages-section .advantage-card-part .icon-circle img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/*
+ * Sub-service pages (e.g. AI chatbot): offer / core-value icons sit too large
+ * next to titles on tablet/mobile. Desktop stays at theme 50–75px.
+ */
+@media (max-width: 991.98px) {
+  #hiring-benefits.new-sub-service .benefits-content h5 img {
+    max-width: 36px;
+    width: 36px;
+    height: auto;
+  }
+
+  #our-core-values-section.new-sub-service .core-value-card img {
+    max-width: 40px;
+    width: 40px;
+    height: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #hiring-benefits.new-sub-service .benefits-content h5 img {
+    max-width: 28px;
+    width: 28px;
+  }
+
+  #our-core-values-section.new-sub-service .core-value-card img {
+    max-width: 32px;
+    width: 32px;
+  }
+}
+
+/*
+ * About Us purpose + core-value cards: theme keeps 50–75px glyphs on mobile —
+ * still oversized next to the headings. Match other page icon scale.
+ */
+@media (max-width: 991.98px) {
+  #our-purpose-section .our-purpose-card,
+  #our-core-values-section .core-value-card {
+    gap: 12px;
+  }
+
+  #our-purpose-section .our-purpose-card img,
+  #our-core-values-section .core-value-card img {
+    max-width: 40px;
+    width: 40px;
+    height: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #our-purpose-section .our-purpose-card,
+  #our-core-values-section .core-value-card {
+    gap: 10px;
+  }
+
+  #our-purpose-section .our-purpose-card img,
+  #our-core-values-section .core-value-card img {
+    max-width: 32px;
+    width: 32px;
+  }
+}
+
+/*
+ * Careers: Reasons-to-join cards + Current Openings job icons stay at theme
+ * 60–80px on mobile. Match About Us / other pages (40 → 32).
+ */
+@media (max-width: 991.98px) {
+  #our-services-section.career-page .service-card {
+    gap: 12px;
+  }
+
+  #our-services-section.career-page .service-card .service-card-icon img {
+    max-width: 40px;
+    width: 40px;
+    height: auto;
+  }
+
+  #current-opening-section .job-icon {
+    max-width: 48px;
+    max-height: 48px;
+    padding: 6px;
+  }
+
+  #current-opening-section .job-icon img {
+    max-width: 36px;
+    max-height: 36px;
+    width: 36px;
+    height: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #our-services-section.career-page .service-card {
+    gap: 10px;
+  }
+
+  #our-services-section.career-page .service-card .service-card-icon img {
+    max-width: 32px;
+    width: 32px;
+  }
+
+  #current-opening-section .job-icon {
+    max-width: 40px;
+    max-height: 40px;
+    padding: 4px;
+  }
+
+  #current-opening-section .job-icon img {
+    max-width: 32px;
+    max-height: 32px;
+    width: 32px;
+  }
+}
+
+/*
+ * Custom AI Agent Development cards: theme locks height 550px / 400px (≤480)
+ * with space-between, so mobile shows a huge empty middle. Size to content.
+ */
+@media (max-width: 991.98px) {
+  #custom-ai-agent-development > .container > .row.mb-5 {
+    margin-bottom: 1.25rem !important;
+  }
+
+  #custom-ai-agent-development .custom-ai-card {
+    height: auto;
+    min-height: 0;
+    max-width: min(260px, 78vw);
+    padding: 16px;
+    gap: 28px;
+  }
+
+  #custom-ai-agent-development .custom-ai-card-stat h3 {
+    font-size: 32px;
+  }
+
+  /*
+   * AI agent service panels: pull slide art edge-to-edge of the card (cancel
+   * panel padding). Fixed height + object-fit cover — never height:auto with
+   * max-height (that shrinks width and leaves side gutters).
+   */
+  #ai-agent-development-services .ai-dev-slider-col {
+    width: calc(100% + 32px);
+    max-width: none;
+    height: 220px;
+    max-height: 220px;
+    margin-left: -16px;
+    margin-right: -16px;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  #ai-agent-development-services .ai-dev-slider-col img {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+  }
+
+  #ai-agent-development-services .ai-dev-text-col p {
+    margin-bottom: 16px;
+  }
+
+  #ai-agent-development-services .ai-dev-panel-header {
+    margin-bottom: 16px;
+  }
+}
+
+/*
+ * /ecommerce-website-development-services only (SSR class on ThemeHtml — no FOUC):
+ * Center ratings under the CTA, keep col-lg-8 spread (not a cramped cluster).
+ */
+.rsw-page--ecommerce-website-development-services
+  #hero-section.service-detail-page
+  .banner-header-part
+  > .new-ratings-wrap,
+[data-rsw-page="ecommerce-website-development-services"]
+  #hero-section.service-detail-page
+  .banner-header-part
+  > .new-ratings-wrap {
+  display: flex !important;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100% !important;
+  max-width: 66.666667%; /* same as .col-lg-8 with the title/CTA */
+  margin-inline: auto !important;
+  grid-template-columns: none !important;
+}
+
+.rsw-page--ecommerce-website-development-services
+  #hero-section.service-detail-page
+  .banner-header-part
+  > .new-ratings-wrap
+  .new-rating-card,
+[data-rsw-page="ecommerce-website-development-services"]
+  #hero-section.service-detail-page
+  .banner-header-part
+  > .new-ratings-wrap
+  .new-rating-card {
+  width: auto !important;
+  max-width: none;
+  margin: 0;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+}
+
+@media (max-width: 991.98px) {
+  .rsw-page--ecommerce-website-development-services
+    #hero-section.service-detail-page
+    .banner-header-part
+    > .new-ratings-wrap,
+  [data-rsw-page="ecommerce-website-development-services"]
+    #hero-section.service-detail-page
+    .banner-header-part
+    > .new-ratings-wrap {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 28px;
+  }
+}
+
+/*
+ * Hero / industry rating chips + service-page reviews row:
+ * - Laptop+ = one line; tablet/phone may wrap to 2 lines.
+ * - Centered heroes keep the row centered under the CTA.
+ */
+.new-ratings-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 12px;
+}
+
+.new-ratings-wrap .new-rating-card {
+  align-items: center;
+  margin: 0;
+  width: auto;
+  max-width: 100%;
+  gap: 8px;
+}
+
+.new-ratings-wrap .new-rating-card .image-wrappe {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.new-ratings-wrap .new-rating-card .image-wrappe img {
+  object-fit: contain;
+  object-position: center;
+  padding: 2px;
+}
+
+.new-ratings-wrap .new-rating-card .content-wrapper .average-rating {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.new-ratings-wrap .new-rating-card .content-wrapper .ratings-count,
+.new-ratings-wrap .new-rating-card .content-wrapper .rating-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Service/industry hero reviews: always centered under CTA (not left in col-10). */
+#hero-section .reviews-section-wrap,
+.reviews-section-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+#hero-section .reviews-section,
+#hero-section.service-detail-page .reviews-section,
+#hero-section.indutry-detail-hero-section .reviews-section,
+.reviews-section-wrap .reviews-section {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 24px;
+  width: auto !important;
+  max-width: 100%;
+  margin: 0 auto !important;
+  grid-template-columns: none !important;
+}
+
+#hero-section .reviews-section a,
+#hero-section.service-detail-page .reviews-section a,
+#hero-section.indutry-detail-hero-section .reviews-section a,
+.reviews-section-wrap .reviews-section a {
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  flex: 0 0 auto;
+}
+
+#hero-section .reviews-section .google-rating-card,
+#hero-section.service-detail-page .reviews-section .google-rating-card,
+#hero-section.indutry-detail-hero-section .reviews-section .google-rating-card,
+.reviews-section-wrap .google-rating-card {
+  width: auto;
+  min-height: 48px;
+  align-items: center;
+}
+
+#hero-section .reviews-section img,
+#hero-section.service-detail-page .reviews-section img,
+#hero-section.indutry-detail-hero-section .reviews-section img,
+.reviews-section-wrap .reviews-section img {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  max-height: 28px;
+  object-fit: contain;
+}
+
+/* Trusted client logos: one baseline (theme slider-track lacked align-items). */
+#trusted-clients .slider-track {
+  align-items: center;
+}
+
+#trusted-clients .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  margin: 0 12px;
+}
+
+#trusted-clients .logo img {
+  max-width: 160px;
+  max-height: 48px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Tablet / phone: 2-line rating grids OK. Laptop (992+) stays 1 line. */
+@media (max-width: 991.98px) {
+  .new-ratings-wrap {
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    justify-items: center;
+    width: min(100%, 340px);
+    margin-inline: auto;
+    column-gap: 20px;
+    row-gap: 14px;
+  }
+
+  #hero-section .reviews-section,
+  #hero-section.service-detail-page .reviews-section,
+  #hero-section.indutry-detail-hero-section .reviews-section,
+  .reviews-section-wrap .reviews-section {
+    gap: 12px 20px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .new-ratings-wrap {
+    width: min(100%, 300px);
+    column-gap: 16px;
+    row-gap: 12px;
+  }
+
+  .new-ratings-wrap .new-rating-card .image-wrappe {
+    width: 30px;
+    height: 30px;
+  }
+
+  #hero-section.service-detail-page .reviews-section,
+  #hero-section.indutry-detail-hero-section .reviews-section {
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+}
+
+/*
+ * #what-is-mcp-section: every card shares the same data-image, so the hover
+ * “swap” is static. Keep all titles equally bold/dark instead of washing out
+ * inactive ones (esp. on mobile where hover never fires).
+ * !important beats .rsw-rhythm heading-weight lock (500 !important).
+ */
+#what-is-mcp-section .content-wrapper h5 {
+  color: var(--black) !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 767.98px) {
+  #what-is-mcp-section .content-wrapper {
+    gap: 20px;
+  }
+}
+
+/*
+ * #solve-work-challanges (Gen AI stats card): on phones the 4 stats stack
+ * full-width so the white card balloons (~450px) with a huge multi-line title.
+ * Use a compact 2×2, tighter type/padding, and light dividers.
+ */
+@media (max-width: 767.98px) {
+  #solve-work-challanges {
+    padding-bottom: 28px !important;
+  }
+
+  #solve-work-challanges .content-wrapper {
+    padding: 20px 16px !important;
+  }
+
+  #solve-work-challanges .row.justify-content-center {
+    margin-bottom: 12px !important;
+  }
+
+  #solve-work-challanges .content-wrapper > .row.justify-content-center h2 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+
+  #solve-work-challanges .row.row-gap-2 {
+    --bs-gutter-x: 0;
+    row-gap: 0 !important;
+  }
+
+  #solve-work-challanges .solve-work-challanges-items {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    width: 50% !important;
+    padding: 12px 10px !important;
+    border-right: 1px solid rgba(252, 71, 85, 0.35) !important;
+    border-bottom: 1px solid rgba(252, 71, 85, 0.35) !important;
+  }
+
+  #solve-work-challanges .solve-work-challanges-items:nth-child(2n) {
+    border-right: none !important;
+  }
+
+  #solve-work-challanges .solve-work-challanges-items:nth-last-child(-n + 2) {
+    border-bottom: none !important;
+  }
+
+  #solve-work-challanges .solve-work-challanges-items h2 {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 4px !important;
+  }
+
+  #solve-work-challanges .solve-work-challanges-items p {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/*
+ * Capability cards (industry + case study): mobile pinned .card-image to 145×145,
+ * leaving a blank column beside the image. Make images full-bleed in the card.
+ */
+@media (max-width: 576.98px) {
+  #rainstream-capabilities .capability-card .card-image {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    max-width: none;
+  }
+
+  #rainstream-capabilities .capability-card .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/*
+ * Case study sticky tabs: flatten pill + 32px vertical padding + clipped last tab.
+ */
+@media (max-width: 991.98px) {
+  /* Stick below fixed #rainstream-new-header (~60px), not under it (theme used 28–33px). */
+  #navigating-sticky-tabs {
+    top: 60px !important;
+    padding: 0 !important;
+    overflow: visible;
+  }
+
+  #navigating-sticky-tabs .nav-tabs-container {
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  #navigating-sticky-tabs .nav-tabs-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Equal visual space above/below label: pad-bottom + border-bottom == pad-top */
+  #navigating-sticky-tabs .nav-tabs-container a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1.25;
+    padding: 6px 4px 3px !important;
+    border-bottom-width: 3px !important;
+    border-bottom-style: solid;
+  }
+
+  .rsw-rhythm main #trusted-clients {
+    padding-bottom: 20px !important;
+  }
+
+  .rsw-rhythm main #about-project-section {
+    padding-top: 24px !important;
+  }
+}
+
+/*
+ * Portfolio overview tech pills: stacked buttons used width:fit-content so short
+ * labels (PHP) sat narrower than Ecommerce/WordPress.
+ */
+@media (max-width: 767.98px) {
+  #project-overview-section .used-technologies {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #project-overview-section .used-technology-btns {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  #project-overview-section .used-technology-btns .white-btn,
+  #project-overview-section .used-technology-btns a {
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/*
+ * Blog detail tables: wide HTML tables force page-level horizontal scroll.
+ * Constrain to viewport and wrap cell text instead.
+ */
+@media (max-width: 991.98px) {
+  #blog-details-section .content-section,
+  #blog-details-section .main-content-blog {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  #blog-details-section .content-section table {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+    display: table;
+  }
+
+  #blog-details-section .content-section table th,
+  #blog-details-section .content-section table td {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+/*
+  Chatbot header — match 2nd screenshot:
+  one line "Solution Advisor Rainstream Technologies", readable, no clip.
+  On narrow panels shrink the avatar so the meta row fits.
+*/
+.chatbot-widget .chatbot-agent__body {
+  width: auto !important;
+  max-width: calc(100% - 100px) !important;
+  padding-right: 18px;
+  min-width: 0;
+}
+
+.chatbot-widget .chatbot-agent__info {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+}
+
+.chatbot-widget .chatbot-agent__meta {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: auto;
+  max-width: 100%;
+}
+
+.chatbot-widget .chatbot-agent__role {
+  flex: none !important;
+  white-space: nowrap !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  color: #ffffff !important;
+}
+
+.chatbot-widget .chatbot-agent__org {
+  flex: none !important;
+  white-space: nowrap !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+@media (max-width: 575.98px) {
+  .chatbot-widget .chatbot-agent {
+    height: 96px;
+    padding: 8px;
+  }
+
+  .chatbot-widget .chatbot-agent__media {
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  .chatbot-widget .chatbot-agent__body {
+    max-width: calc(100% - 72px) !important;
+  }
+
+  .chatbot-widget .chatbot-agent__name {
+    font-size: 18px !important;
+  }
+
+  .chatbot-widget .chatbot-agent__role {
+    font-size: 12px !important;
+  }
+
+  .chatbot-widget .chatbot-agent__org {
+    font-size: 11px !important;
+  }
+
+  .chatbot-widget .chatbot-agent__meta {
+    gap: 5px !important;
+  }
+}
+
+/*
+  Mobile menu vs chatbot:
+  Floating chat sits at z-index 1050; the menu panel was 998, so chat covered the menu.
+  While the menu is open, tuck the chat away and lift the header/menu above it.
+  Chat stays logically open (localStorage), so after a menu navigation it reopens on the next page.
+*/
+@media (max-width: 1230.98px) {
+  body.mobile-menu-open #rainstream-new-header {
+    z-index: 1100 !important;
+  }
+
+  body.mobile-menu-open #rainstream-new-header .navbar-expand-custom .navbar-collapse {
+    z-index: 1101 !important;
+  }
+
+  body.mobile-menu-open .rsw-floating-actions {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Chat thread: keep scroll for long threads, but hide the always-visible thin scrollbar */
+.chatbot-widget .chatbot-thread {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chatbot-widget .chatbot-thread::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}

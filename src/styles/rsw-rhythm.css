@@ -1,0 +1,143 @@
+/* Rainhome layout rhythm + typography for all (site) template pages.
+   Scope: gutters, container width, section vertical spacing, heading/body type.
+   Non-targets: buttons, colors/surfaces, card chrome, header/footer visual design.
+   Tokens: import src/styles/rsw-tokens.css from the layout (before this file). */
+
+/* ---- Tracking ---- */
+.rsw-rhythm h1 {
+  letter-spacing: -0.032em;
+}
+
+.rsw-rhythm h2 {
+  letter-spacing: -0.024em;
+}
+
+.rsw-rhythm h3 {
+  letter-spacing: -0.012em;
+}
+
+/* ---- Container: content width + side gutters ----
+   Scoped to main so header/footer chrome keep their own layout.
+   Skip .p-0 (intentional full-bleed inner grids). */
+.rsw-rhythm main .container:not(.p-0) {
+  max-width: var(--rsw-container) !important;
+  padding-left: var(--rsw-gutter) !important;
+  padding-right: var(--rsw-gutter) !important;
+}
+
+/* ---- Section vertical rhythm ----
+   :where() keeps exclusion specificity at zero so gray-collapse, pb-3, and
+   section-specific rules below can win. Heroes / pinned / filter bars excluded. */
+.rsw-rhythm main > section:where(
+  :not(#hero-section):not(#new-hero-section):not(#info-banner):not(#horizontal-scoll):not(#new-portfolio-category-tabs)
+),
+.rsw-rhythm main > div > section:where(
+  :not(#hero-section):not(#new-hero-section):not(#info-banner):not(#horizontal-scoll):not(#new-portfolio-category-tabs)
+) {
+  padding-block: var(--rsw-section-y) !important;
+}
+
+/* Back-to-back gray sections share one gap (same as custom.css / theme behavior). */
+.rsw-rhythm main > section.rsw-bg-gray + section.rsw-bg-gray,
+.rsw-rhythm main > div > section.rsw-bg-gray + section.rsw-bg-gray {
+  padding-top: 0 !important;
+}
+
+/* Portfolio filter bar: keep it compact (theme pb-3). Do not inflate into an empty band. */
+.rsw-rhythm main #new-portfolio-category-tabs {
+  padding-top: clamp(24px, 2.5vw, 40px) !important;
+  padding-bottom: 1rem !important;
+}
+
+.rsw-rhythm main #new-portfolio-category-tabs + #new-portfolio-list-grid {
+  padding-top: 0 !important;
+  padding-bottom: var(--rsw-section-y) !important;
+}
+
+/* AI service hero: cards hang below the section (absolute, bottom: -150px).
+   Do not let the next section's top padding cover them. */
+.rsw-rhythm main > #hero-section.ai-service-page + section,
+.rsw-rhythm main > div > #hero-section.ai-service-page + section {
+  padding-top: 0 !important;
+}
+
+/* Horizontal scrub (#horizontal-scoll): leave theme overflow + wrapper padding alone.
+   GSAP pins this section and scrubs the card track; overflow:visible / padding-left
+   overrides make the last card spill over the next section after the pin ends.
+   Only match vertical rhythm; title stays in .container (already guttered). */
+.rsw-rhythm #horizontal-scoll {
+  padding-block: var(--rsw-section-y) !important;
+}
+
+/* ---- Marketing typography (section titles outside long-form / special layouts) ---- */
+.rsw-rhythm main > section h1,
+.rsw-rhythm main > div > section h1,
+.rsw-rhythm main > section h2:not(.accordion-header),
+.rsw-rhythm main > div > section h2:not(.accordion-header) {
+  text-wrap: balance;
+  font-size: clamp(2rem, 1.35rem + 2vw, 3.25rem) !important;
+  line-height: 1.08 !important;
+  font-weight: 500;
+}
+
+/* Hero titles: keep distinct from section h2.
+   Skip ai-service-page — its layout is calibrated around the theme title size
+   (hero-content margin-bottom: 300px + absolute interaction cards). */
+.rsw-rhythm main > #hero-section:not(.ai-service-page) h1,
+.rsw-rhythm main > #new-hero-section h1,
+.rsw-rhythm main > #info-banner h1,
+.rsw-rhythm main > div > #hero-section:not(.ai-service-page) h1,
+.rsw-rhythm main > div > #new-hero-section h1,
+.rsw-rhythm main > div > #info-banner h1 {
+  font-size: clamp(2.3rem, 1.4rem + 2.6vw, 3.6rem) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.038em;
+}
+
+.rsw-rhythm main > #hero-section.ai-service-page h1,
+.rsw-rhythm main > div > #hero-section.ai-service-page h1 {
+  font-size: revert !important;
+  line-height: revert !important;
+}
+
+/* AI workflow problem stats: match WP (.new-v2-contact-form h1, h2 → 44px/600).
+   Do not revert to compact — that made 25+/4.5x/etc. look tiny vs rainstreamweb.com. */
+.rsw-rhythm #ai-wf-problem .ai-wf-stat h2 {
+  font-size: 44px !important;
+  font-weight: 600 !important;
+  line-height: 1.1 !important;
+}
+
+.rsw-rhythm #horizontal-scoll .card h2 {
+  font-size: revert !important;
+  line-height: revert !important;
+}
+
+/* Horizontal scrub title: keep theme scale so GSAP pin height stays stable. */
+.rsw-rhythm #horizontal-scoll h2 {
+  font-size: revert !important;
+  line-height: revert !important;
+}
+
+/* Long-form: keep readable article type; do not use marketing section scale. */
+.rsw-rhythm #blog-details-section .content-section h1,
+.rsw-rhythm #blog-details-section .content-section h2,
+.rsw-rhythm #blog-details-section .content-section h3 {
+  font-size: revert !important;
+  line-height: revert !important;
+  font-weight: revert;
+  text-wrap: unset;
+}
+
+.rsw-rhythm main > section p,
+.rsw-rhythm main > div > section p {
+  line-height: 1.6;
+}
+
+.rsw-rhythm main .section-title-spacing {
+  margin-bottom: 18px;
+}
+
+.rsw-rhythm main .rsw-head-gap {
+  margin-top: var(--rsw-head-gap);
+}

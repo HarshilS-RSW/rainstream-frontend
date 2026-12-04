@@ -1,0 +1,14 @@
+/* Headings: SemiBold (600) → Medium (500), sitewide.
+   Loaded last in (site) so it beats theme heading weights.
+   Includes `strong` inside headings — many templates wrap title text in <strong>. */
+
+.rsw-rhythm :is(h1, h2, h3, h4, h5, h6),
+.rsw-rhythm :is(h1, h2, h3, h4, h5, h6) strong {
+  font-weight: 500 !important;
+}
+
+/* MCP feature list titles: image is static across cards — keep them bold. */
+.rsw-rhythm #what-is-mcp-section .content-wrapper h5,
+.rsw-rhythm #what-is-mcp-section .content-wrapper h5.active {
+  font-weight: 700 !important;
+}

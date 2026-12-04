@@ -1,0 +1,30 @@
+/* Shared layout + type tokens for (site) pages (.rsw-rhythm). */
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/poppins-v24-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/poppins-v24-latin-600.woff2") format("woff2");
+}
+
+.rsw-rhythm {
+  --rsw-ink: #16181c;
+  --rsw-body: #4b5158;
+  --rsw-muted: #6b727a;
+
+  /* One layout system: 1480px content box with the same gutter on each side. */
+  --rsw-container: 1480px;
+  --rsw-gutter: clamp(20px, 4vw, 48px);
+  /* Vertical rhythm: space inside a section and between a section heading and its content. */
+  --rsw-section-y: clamp(44px, 4.6vw, 72px);
+  --rsw-head-gap: clamp(28px, 3.4vw, 48px);
+}

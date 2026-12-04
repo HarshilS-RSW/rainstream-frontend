@@ -1,0 +1,193 @@
+/* WordPress Customizer "Additional CSS" (wp_get_custom_css), copied so it no longer depends on WordPress. */
+#footer-section .Address-area .Address span {
+    opacity: 1 !important;
+}
+
+#trusted-client-section{
+	margin-bottom:80px;
+}
+#success-story-section .heading-part {
+    max-width: 720px;
+    margin: 20px auto 80px;
+    text-align: center;
+}
+
+@media(max-width:991px){
+	#trusted-client-section {
+    margin-bottom: 50px;
+	}
+#success-story-section .heading-part {
+    margin: 20px auto 45px;
+	}
+	#success-story-section .project-short-description p{
+	min-height:auto !important;
+}
+}
+
+#success-story-section .project-short-description p{
+	min-height:200px;
+}
+
+#footer-section .footer-address-tab .nav-item{
+	flex:1;
+}
+.platform-row .inner-contain .logo-part{
+	background-color:unset !important;
+}
+
+@media (min-width: 1200px) {
+    .protfolio-slider .item .main-image-section {
+        height: 80vh;
+    }
+}
+
+
+.postid-6042 .details-page-image-section img{
+	object-fit:unset !important;
+}
+
+.page-id-600 h1 span {
+    font-family: unset !important;
+    font-size: unset !important;
+    font-weight: unset !important;
+    line-height: unset !important;
+}
+.page-id-600 .main-heading {
+    font-size: 3.75rem;
+    line-height: 4.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1.875rem;
+    overflow: hidden;
+    max-width: 100%;
+font-family: 'Graphik';
+}
+
+.page-id-600 .para-content span{
+	font-family: 'Graphik';
+}
+
+.page-id-600 .para-content {
+   font-family: 'Graphik';
+    color: #181C1FD4 !important;
+    font-size: 20px;
+}
+.page-id-600 .figures-number sup {
+    font-size: 4rem;
+    color: var(--primary-color);
+}
+.page-id-600 .figures-number {
+    display: inline-block;
+    font-size: 6.25rem;
+    line-height: 7.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 0px;
+    font-family: 'Graphik';
+}
+.page-id-600 .sub-heading, .page-id-600 .get-in-touch-link a .link-content {
+ font-family: 'Graphik';
+    font-weight: 400;
+}
+
+#industry-focused .inner-part-section .image-gallery-part .image-box-sub-services img{
+	width: 100%;
+}
+
+
+/* reduce h1 font size */
+
+.main-quote {
+  color: var(--secondary-color);
+  font-family: 'Graphik';
+  font-size: 4rem;
+  line-height: 4.5rem;
+  font-weight: 400;
+  margin: 1rem 0 2rem;
+}
+
+.main-quote span p {
+  color: var(--primary-color);
+  display: inline-block;
+  font-size: 4rem;
+  line-height: 4.5rem;
+  margin-bottom: 0;
+}
+@media (max-width: 1599px){
+	.main-quote,
+	.main-quote span p,
+	#info-banner .main-quote,
+	#info-banner .main-quote span p{
+		font-size: 3.5rem;
+  	line-height: 4rem;
+	}
+}
+@media (max-width: 1399px){
+	.main-quote,
+	.main-quote span p,
+		#info-banner .main-quote,
+	#info-banner .main-quote span p{
+		font-size: 3rem;
+  	line-height: 3.5rem;
+	}
+}
+@media (max-width: 1199px){
+	.main-quote,
+	.main-quote span p,
+		#info-banner .main-quote,
+	#info-banner .main-quote span p{
+		font-size: 2.5rem;
+  	line-height: 3rem;
+	}
+}
+@media (max-width: 991px){
+	.main-quote,
+	.main-quote span p,
+		#info-banner .main-quote,
+	#info-banner .main-quote span p{
+		font-size: 2rem;
+  	line-height: 2.5rem;
+	}
+}
+@media (max-width: 767px){
+	.main-quote,
+	.main-quote span p,
+		#info-banner .main-quote,
+	#info-banner .main-quote span p{
+		font-size: 2rem;
+  	line-height: 2.5rem;
+	}
+}
+
+/* Service page content missing issue on hover */
+#second-part-business-section .second-details-card-part:hover h3,
+#second-part-business-section .second-details-card-part:hover h4 {
+  color: var(--secondary-color);
+}
+
+/* Subservice banner description section */
+#information-section-part .para-content {
+    padding-bottom: 1rem;
+}
+
+/*Custom CSS V2*/
+#trusted-clients .slider-track {
+	animation: scroll 250s 
+linear infinite;
+    -webkit-animation: scroll 250s 
+linear infinite;
+}
+
+
+#blog-details-section .content-section ul li {
+  list-style:disc !important;
+  display: list-item !important;
+      margin-left: 25px;
+}
+#blog-details-section .content-section ul li::marker{
+  color: #FC4755 !important;
+}
+#blog-details-section .content-section ul li img{
+  display: none !important;
+}
+#blog-details-section .main-content{
+padding-left: 35px !important;
+}
